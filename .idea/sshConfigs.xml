@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="SshConfigs">
+    <configs>
+      <sshConfig host="ec2-3-25-240-249.ap-southeast-2.compute.amazonaws.com" id="8eb2265c-b68d-46ff-bebc-174075404a87" keyPath="D:\NodeApp\DockerLearn\node-docker-dep.pem" port="22" nameFormat="DESCRIPTIVE" username="ec2-user" useOpenSSHConfig="true" />
+    </configs>
+  </component>
+</project>
