@@ -1,0 +1,28 @@
+sudo yum update -y
+
+sudo yum install docker
+
+--start docker service--
+
+sudo service docker start
+
+
+
+sudo systemctl start docker
+[ec2-user@ip-172-31-44-14 ~]$ sudo systemctl enable docker
+Created symlink /etc/systemd/system/multi-user.target.wants/docker.service → /usr/lib/systemd/system/docker.service.
+[ec2-user@ip-172-31-44-14 ~]$ sudo usermod -aG docker ec2-user
+[ec2-user@ip-172-31-44-14 ~]$ docker ps
+permission denied while trying to connect to the Docker daemon socket at unix:///var/run/docker.sock: Get "http://%2Fvar%2Frun%2Fdocker.sock/v1.44/containers/json": dial unix /var/run/docker.sock: connect: permission denied
+[ec2-user@ip-172-31-44-14 ~]$ sudo docker ps
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+# 1. Copy the key to your WSL home folder
+cp /mnt/d/NodeApp/DockerLearn/node-docker-dep.pem ~
+
+# 2. Go to your home folder and apply 400 permissions
+cd ~
+chmod 400 node-docker-dep.pem
+
+# 3. Connect to your EC2 instance
+ssh -i node-docker-dep.pem ec2-user@ec2-3-25-240-249.ap-southeast-2.compute.amazonaws.com
