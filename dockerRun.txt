@@ -1,0 +1,56 @@
+docker build -t node-first-deployment:v1 .
+[+] Building 5.5s (10/10) FINISHED                                                    docker:desktop-linux
+ => [internal] load build definition from Dockerfile                                                  0.0s
+ => => transferring dockerfile: 175B                                                                  0.0s
+ => [internal] load metadata for docker.io/library/node:22-alpine                                     1.4s
+ => [internal] load .dockerignore                                                                     0.0s
+ => => transferring context: 2B                                                                       0.0s
+ => [1/5] FROM docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f71661  0.0s
+ => => resolve docker.io/library/node:22-alpine@sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f71661  0.0s
+ => [internal] load build context                                                                     0.1s
+ => => transferring context: 43.01kB                                                                  0.1s
+ => CACHED [2/5] WORKDIR /app                                                                         0.0s
+ => [3/5] COPY package*.json .                                                                        0.0s
+ => [4/5] RUN npm install                                                                             2.6s
+ => [5/5] COPY . .                                                                                    0.3s
+ => exporting to image                                                                                0.9s
+ => => exporting layers                                                                               0.3s
+ => => exporting manifest sha256:3a6fae560346d5de81b6aede94f5be8989376ce548a930937a2d69c68b3c7379     0.0s
+ => => exporting config sha256:787f53d9a596609309bca21851f2308eafa9b8c4afc38d348ae492d94c0c995e       0.0s
+ => => exporting attestation manifest sha256:5a6f26ad3108a13c2c0be1db63c4b473cf82967dce10743593318e4  0.0s
+ => => exporting manifest list sha256:02aa83234d5313a941ef15b70f205a37cb3ed84c2b99bc12e1068fc78ec0d4  0.0s
+ => => naming to docker.io/library/node-first-deployment:v1                                           0.0s
+ => => unpacking to docker.io/library/node-first-deployment:v1                                        0.4s
+{
+PS D:\NodeApp\DockerLearn> docker run --name nodeappdeployment --rm -d node-first-deployment:v1
+f493de75186dbda4c0ae6a6e66c40fe5c7b0dd2eecde99c92f86daf24034524d
+(OR)
+PS D:\NodeApp\DockerLearn> docker run --name nodeappdeployment --rm -d -p 3000:3000 node-first-deployment:v1
+af44dc07f940388ef6a7755a986076b3223d0cb3f679eed1bfd04aae496e55a4
+}
+PS D:\NodeApp\DockerLearn> docker stop nodeappdeployment
+nodeappdeployment
+docker login
+Authenticating with existing credentials... [Username: anshumanpanigrahy0]
+
+i Info → To login with a different account, run 'docker logout' followed by 'docker login'
+
+
+Login Succeeded
+PS D:\NodeApp\DockerLearn> docker tag node-first-deployment:v1 anshumanpanigrahy0/node-first-deployment:v1
+PS D:\NodeApp\DockerLearn> docker push anshumanpanigrahy0/node-first-deployment:v1
+The push refers to repository [docker.io/anshumanpanigrahy0/node-first-deployment]
+16da5a640377: Pushed
+7d080524eaf4: Pushed
+c2bdb1f60d80: Pushed
+2a059e35a681: Pushed
+efbef6f9e333: Pushed
+af613c809dd0: Pushed
+64e46e516d15: Pushed
+a2980c1fee17: Pushed
+55afa1ecc21d: Pushed
+v1: digest: sha256:02aa83234d5313a941ef15b70f205a37cb3ed84c2b99bc12e1068fc78ec0d464 size: 856
+PS D:\NodeApp\DockerLearn> docker run -p 3000:3000 --rm -d --name dockerhubimage anshumanpanigrahy0/node-first-deployment:v1
+06e1afc87c1eb18dd9b7dd71d851f111294c072c032f4704ca891c2f56d0f0f8
+PS D:\NodeApp\DockerLearn> docker stop 06e1afc87c1eb18dd9b7dd71d851f111294c072c032f4704ca891c2f56d0f0f8
+06e1afc87c1eb18dd9b7dd71d851f111294c072c032f4704ca891c2f56d0f0f8
