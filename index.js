@@ -15,5 +15,6 @@ app.use('/api/user', (req, res) => {
 app.use('/api/home', (req, res) => {
     return res.send("Welcome to Anshuman API Home route!")
 })
+
 const port = process.env.PORT || 3000;
 app.listen(port,()=>console.log('Server is running on port 3000'));
